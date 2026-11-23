@@ -62,14 +62,16 @@ INSERT INTO servicos (descricao, categoria, preco) VALUES
     ('Alinhamento', 'Suspensao', 120.00),
     ('Balanceamento', 'Suspensao', 100.00),
     ('Revisao de freios', 'Freios', 250.00),
-    ('Diagnostico eletrico', 'Eletrica', 150.00);
+    ('Diagnostico eletrico', 'Eletrica', 150.00),
+    ('Revisao geral', 'Manutencao preventiva', 400.00);
 
 INSERT INTO ordens_servicos (id_clientes, id_veiculos, id_servicos, data_os, quantidade) VALUES
     (1, 1, 1, '2026-03-10', 1),
     (2, 2, 2, '2025-04-12', 1),
     (3, 3, 3, '2026-02-15', 2),
     (4, 4, 4, '2026-08-18', 1),
-    (5, 5, 5, '2026-12-20', 1);
+    (5, 5, 5, '2026-12-20', 1),
+    (1, 1, 6, '2026-03-15', 1);
 
 SELECT nome FROM clientes;
 
@@ -80,12 +82,26 @@ SELECT cidade, COUNT(*) AS total_clientes
 FROM clientes
 GROUP BY cidade;
 
-UPDATE clientes
-SET telefone = '(11) 99999-0000'
-WHERE id_clientes = 1;
-SELECT telefone FROM clientes;
+SELECT categoria, COUNT(*) AS total_servicos
+FROM servicos
+GROUP BY categoria;
+
+SELECT id_clientes, total_ordens
+FROM (
+    SELECT id_clientes, COUNT(*) AS total_ordens
+    FROM ordens_servicos
+    GROUP BY id_clientes
+) AS ordens_por_cliente
+WHERE total_ordens > 1;
+
+UPDATE servicos
+SET preco = 450.00
+WHERE descricao = 'Revisao geral';
 
 DELETE FROM ordens_servicos
-WHERE id_ordens_servicos = 5;
+WHERE id_veiculos = 5;
+
+DELETE FROM veiculos
+WHERE id_veiculos = 5;
 
 -- DROP DATABASE oficina_mecanica;
