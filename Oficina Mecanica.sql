@@ -86,13 +86,10 @@ SELECT categoria, COUNT(*) AS total_servicos
 FROM servicos
 GROUP BY categoria;
 
-SELECT id_clientes, total_ordens
-FROM (
-    SELECT id_clientes, COUNT(*) AS total_ordens
-    FROM ordens_servicos
-    GROUP BY id_clientes
-) AS ordens_por_cliente
-WHERE total_ordens > 1;
+SELECT id_clientes, COUNT(*) AS ordem_servicos
+FROM ordens_servicos
+GROUP BY id_clientes
+HAVING COUNT(*) > 1;
 
 UPDATE servicos
 SET preco = 450.00
